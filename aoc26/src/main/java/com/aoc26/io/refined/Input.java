@@ -51,4 +51,10 @@ public class Input implements InputManipulator {
 
         return matrix;
     }
+
+    @Override
+    public char[] getCharArray() {
+        return _inputText.toCharArray();
+    }
+
 }

@@ -9,4 +9,5 @@ public interface InputManipulator {
     public List<String> splitBySeparator(String separator);
     public Deque<String> getLinesAsDeque();
     public char[][] getCharMatrix();
+    public char[] getCharArray();
 }
