@@ -7,42 +7,45 @@ public class RobotTraveler {
 
     private final InputManipulator _inputManipulator;
     private final char[] _inputArray;
-    private final char[] _colorPattern;
+    private final String _colorPattern;
     private final int _traveledDistance;
 
     public RobotTraveler(String inputPath) {
         _inputManipulator = new Input(inputPath);
         _inputArray = _inputManipulator.getCharArray();
-        _colorPattern = "obbvb".toCharArray();
+        _colorPattern = "roygbv";
         _traveledDistance = calculateTraveledDistance();
     }
 
     private int calculateTraveledDistance() {
         int traveledDistance = 0;
+        int currentPosition = 0;
 
-        //ToDO: Declare iterate Condition to exit while loop properly
-        while (traveledDistance < _inputArray.length) {
-            for (char color : _colorPattern) {
-                traveledDistance += getNextWaypoint(color, traveledDistance);
-            }
+        for (char waypoint : _inputArray) {
+            int nextPosition = findNextPosition(waypoint, currentPosition);
+            int distanceToNextWaypoint = calculateDistance(currentPosition, nextPosition);
+            traveledDistance += distanceToNextWaypoint;
+            currentPosition = nextPosition;
         }
+
         return traveledDistance;
     }
 
-    private int getNextWaypoint(char color, int traveledDistance) {
-        int nextWaypoint = 0;
-
-        for (int i = traveledDistance + 1; i < _inputArray.length; i++) {
-            if (_inputArray[i] == color) {
-                nextWaypoint = i - traveledDistance;
-                break;
-            }
+    private int calculateDistance(int currentPosition, int nextPosition) {
+        if (currentPosition == nextPosition) {
+            return 6;
+        } else if (currentPosition < nextPosition) {
+            return nextPosition - currentPosition;
         }
-        return nextWaypoint;
+        return 6 -(currentPosition - nextPosition);
+    }
+
+    private int findNextPosition(char waypoint, int currentPosition) {
+        return _colorPattern.indexOf(waypoint);
     }
 
     public static void main(String[] args) {
-        String inputPath = "daytwo/testInput.txt";
+        String inputPath = "daytwo/input.txt";
         RobotTraveler traveler = new RobotTraveler(inputPath);
         System.out.println("Traveled Distance: " + traveler._traveledDistance);
     }
