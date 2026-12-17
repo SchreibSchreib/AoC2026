@@ -42,12 +42,21 @@ public class SquareFinder {
 
         for (int yPosition = startingPointY + 1; yPosition <= _matrixHeightLimit; yPosition++) {
             possibleSquares += countStraightSquares(startingPointY, startingPointX, yPosition);
-            for (int xPosition = 0; xPosition < startingPointX; xPosition++) {
-                possibleSquares += countRotatedSquares(startingPointY, xPosition, yPosition);
+            if (!isFirst(startingPointX)) {
+
+                for (int xPosition = 0; xPosition < startingPointX; xPosition++) {
+                    if (_inputMatrix[yPosition][xPosition] == '#') {
+                        possibleSquares += countRotatedSquares(startingPointY, startingPointX, yPosition, xPosition);
+                    }
+                }
             }
-            possibleSquares += countRotatedSquares(startingPointY, startingPointX, yPosition);
+
         }
         return possibleSquares;
+    }
+
+    private boolean isFirst(int xPosition) {
+        return xPosition == 0;
     }
 
     private int countStraightSquares(int startingPointY, int startingPointX, int yPosition) {
@@ -63,13 +72,24 @@ public class SquareFinder {
         return 0;
     }
 
-    private int countRotatedSquares(int startingPointY, int xPosition, int yPosition) {
-        //ToDo: Implement rotated square counting logic        
+    private int countRotatedSquares(int startingPointY, int startingPointX, int yPosition, int xPosition) {
+        int yOffset = yPosition - startingPointY;
+        int xOffset = startingPointX - xPosition;
+
+        if (yPosition + xOffset > _matrixHeightLimit || startingPointY + xOffset > _matrixHeightLimit
+                || xPosition + yOffset > _matrixWidthLimit || startingPointX + yOffset > _matrixWidthLimit) {
+            return 0;
+        }
+
+        if (_inputMatrix[yPosition + xOffset][xPosition + yOffset] == '#'
+                && _inputMatrix[startingPointY + xOffset][startingPointX + yOffset] == '#') {
+            return 1;
+        }
         return 0;
     }
 
     public static void main(String[] args) {
-        SquareFinder squareFinder = new SquareFinder("daythree/testInput.txt");
+        SquareFinder squareFinder = new SquareFinder("daythree/input.txt");
         System.out.println(squareFinder._squareCount);
     }
 }
