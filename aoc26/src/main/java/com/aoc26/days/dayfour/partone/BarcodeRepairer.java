@@ -2,11 +2,13 @@ package com.aoc26.days.dayfour.partone;
 
 public class BarcodeRepairer {
     private final char[] _barcode;
+    private final char[] _usableCharacters;
     private final String _repairSequence;
     private final int _sequenceLength;
 
     public BarcodeRepairer(String barcode) {
         _barcode = barcode.toCharArray();
+        _usableCharacters = barcode.replace("?", "").toCharArray();
         _repairSequence = getShortestSequence();
         _sequenceLength = _repairSequence.length();
     }
@@ -16,24 +18,13 @@ public class BarcodeRepairer {
     }
 
     private String getShortestSequence() {
-        if (sequenceNeedsOneInstruction()){
+        if (sequenceNeedsOneInstruction()) {
             return "r";
         }
-        return "r";
+        return "test";
     }
 
     private boolean sequenceNeedsOneInstruction() {
-        int numberOfCharacters = 0;
-        for (char character : _barcode){
-            if (character != '?'){
-                numberOfCharacters++;
-                if (numberOfCharacters > 1){
-                    return false;
-                }
-            }
-        }
-
-        //ToDo: Logik finden
-        return true;
+        return !(_usableCharacters.length > 1);
     }
 }
