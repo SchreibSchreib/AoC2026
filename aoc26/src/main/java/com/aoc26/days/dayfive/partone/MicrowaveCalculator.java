@@ -1,18 +1,14 @@
 package com.aoc26.days.dayfive.partone;
 
 import java.util.HashSet;
-import java.util.List;
 import java.util.Set;
 
 public class MicrowaveCalculator {
-    private final int _numberOfIteration;
     private final Set<Integer> _numbersToCalculateWith;
     private final String[] _arithmeticOperations;
     private final Set<Integer> _newNumbersForNextCalculation;
 
-    public MicrowaveCalculator(int numberOfIteration, Set<Integer> numbersToCalculateWith,
-            String[] arithmeticOperations) {
-        _numberOfIteration = numberOfIteration;
+    public MicrowaveCalculator(Set<Integer> numbersToCalculateWith, String[] arithmeticOperations) {
         _numbersToCalculateWith = numbersToCalculateWith;
         _arithmeticOperations = arithmeticOperations;
         _newNumbersForNextCalculation = new HashSet<>();

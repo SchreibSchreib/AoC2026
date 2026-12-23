@@ -1,8 +1,6 @@
 package com.aoc26.days.dayfive.partone;
 
-import java.io.Console;
 import java.util.HashSet;
-import java.util.List;
 import java.util.Set;
 
 import com.aoc26.io.refined.Input;
@@ -23,25 +21,24 @@ public class FancyMicrowave {
     }
 
     private int calculateSum() {
-        int result = 0;
         Set<Integer> setForIteration = new HashSet<>(Set.of(0));
+        Set<Integer> setForSummation = new HashSet<>();
 
         for (int numberOfIterations = 0; numberOfIterations < 3; numberOfIterations++) {
             MicrowaveCalculator calculatorForCurrentIteration = new MicrowaveCalculator(
-                    numberOfIterations,
                     setForIteration,
                     _arithmeticOperations);
             Set<Integer> newNumbers = calculatorForCurrentIteration.getNewNumbersForNextCalculation();
             setForIteration = newNumbers;
             for (int newNumber : newNumbers) {
-                result += newNumber;
+                setForSummation.add(newNumber);
             }
         }
-        return result;
+        return setForSummation.stream().mapToInt(Integer::intValue).sum();
     }
 
     public static void main(String[] args) {
-        FancyMicrowave microwave = new FancyMicrowave("dayfive/testInput.txt");
+        FancyMicrowave microwave = new FancyMicrowave("dayfive/input.txt");
         System.out.println(microwave._sumOfAllPossibleNumbers);
     }
 }
