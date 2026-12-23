@@ -23,4 +23,9 @@ public class BarcodePrinter {
         }
         return sumOfLengths;
     }
+
+    public static void main(String[] args) {
+        BarcodePrinter barcodePrinter = new BarcodePrinter("dayfour/input.txt");
+        System.out.println(barcodePrinter._lengthOfAllSequences);
+    }
 }
