@@ -17,7 +17,7 @@ public class IDIdentifier {
 
     public IDIdentifier(String inputPath) {
         _inputManipulator = new Input(inputPath);
-        _inputList = _inputManipulator.getLines();
+        _inputList = _inputManipulator.getList();
         _idMap = loadMap();
         _threeHighestIntegers = getThreeHighestIntegers();
         _result = calculateResult();

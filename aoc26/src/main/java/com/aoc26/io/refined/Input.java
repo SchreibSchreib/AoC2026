@@ -25,7 +25,7 @@ public class Input implements InputManipulator {
     }
 
     @Override
-    public List<String> getLines() {
+    public List<String> getList() {
         return _inputLines;
     }
 

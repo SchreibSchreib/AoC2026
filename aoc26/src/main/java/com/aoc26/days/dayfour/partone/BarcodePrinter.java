@@ -12,7 +12,7 @@ public class BarcodePrinter {
 
     public BarcodePrinter(String inputPath) {
         _inputManipulator = new Input(inputPath);
-        _barcodeList = _inputManipulator.getLines();
+        _barcodeList = _inputManipulator.getList();
         _lengthOfAllSequences = getAllSequenceLengths();
     }
 
