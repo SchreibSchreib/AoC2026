@@ -1,7 +1,5 @@
 package com.aoc26.days.dayfour.parttwo;
 
-import java.util.List;
-
 import com.aoc26.io.refined.Input;
 import com.aoc26.io.refined.api.InputManipulator;
 
