@@ -9,15 +9,23 @@ import java.util.Set;
 public class AdjacencyList {
     private final List<String> _inputList;
     private final Map<Integer, Set<Integer>> _adjacencyList;
-    //Eckknoten-Set erstellen, damit MiddleFinder später mit diesen Knoten arbeiten kann
+    private final Set<Integer> _cornerLights;
 
     public AdjacencyList(List<String> inputList) {
         _inputList = inputList;
         _adjacencyList = createAdjacencyList();
+        _cornerLights = findCornerLights();
     }
 
-    public Map<Integer, Set<Integer>> getAdjacencyList() {
-        return _adjacencyList;
+    private Set<Integer> findCornerLights() {
+        Set<Integer> cornerLights = new HashSet<>();
+
+        for (Map.Entry<Integer, Set<Integer>> entry : _adjacencyList.entrySet()) {
+            if (entry.getValue().size() == 2) {
+                cornerLights.add(entry.getKey());
+            }
+        }
+        return cornerLights;
     }
 
     private Map<Integer, Set<Integer>> createAdjacencyList() {
@@ -44,5 +52,13 @@ public class AdjacencyList {
             connectedLightIds.add(Integer.valueOf(id));
         }
         return connectedLightIds;
+    }
+
+    public Map<Integer, Set<Integer>> getAdjacencyList() {
+        return _adjacencyList;
+    }
+
+    public Set<Integer> getCornerLights() {
+        return _cornerLights;
     }
 }
