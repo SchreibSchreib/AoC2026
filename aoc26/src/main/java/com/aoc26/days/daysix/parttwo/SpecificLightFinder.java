@@ -1,5 +1,6 @@
 package com.aoc26.days.daysix.parttwo;
 
+import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
@@ -34,9 +35,58 @@ public class SpecificLightFinder {
 
         int[][] localCoordinates = calculateLocalCoordinates(specificLightsInformation, sideLength);
 
-        int[] coordinatesOfRequestedLight = new int[0];
+        int[] coordinatesOfRequestedLight = transformCoordinates(specificLightsInformation, localCoordinates);
 
         return coordinatesOfRequestedLight;
+    }
+
+    private int[] transformCoordinates(int[][] specificLightsInformation, int[][] localCoordinates) {
+
+        for (int orientation = 0; orientation < 8; orientation++) {
+            int[] referencePoint = transformPoint(localCoordinates[0][1], localCoordinates[0][2], orientation);
+            int translationX = specificLightsInformation[0][3] - referencePoint[0];
+            int translationY = specificLightsInformation[0][4] - referencePoint[1];
+            boolean validOrientation = true;
+
+            for (int i = 1; i < 3; i++) {
+                int[] transformedPoint = transformPoint(localCoordinates[i][1], localCoordinates[i][2], orientation);
+
+                transformedPoint[0] += translationX;
+                transformedPoint[1] += translationY;
+
+                if (transformedPoint[0] != specificLightsInformation[i][3]
+                        || transformedPoint[1] != specificLightsInformation[i][4]) {
+                    validOrientation = false;
+                    break;
+                }
+            }
+
+            if (validOrientation) {
+
+                int[] requestedPoint = transformPoint(
+                        localCoordinates[3][1], localCoordinates[3][2], orientation);
+
+                requestedPoint[0] += translationX;
+                requestedPoint[1] += translationY;
+
+                return requestedPoint;
+            }
+        }
+        throw new IllegalStateException("No valid orientation found");
+    }
+
+    private int[] transformPoint(int x, int y, int orientation) {
+        return switch (orientation) {
+            case 0 -> new int[] { x, y };
+            case 1 -> new int[] { -y, x };
+            case 2 -> new int[] { -x, -y };
+            case 3 -> new int[] { y, -x };
+            case 4 -> new int[] { -x, y };
+            case 5 -> new int[] { x, -y };
+            case 6 -> new int[] { y, x };
+            case 7 -> new int[] { -y, -x };
+            default -> throw new IllegalArgumentException("Invalid orientation");
+        };
     }
 
     private int[][] calculateLocalCoordinates(int[][] specificLightsInformation, int sideLength) {
@@ -128,6 +178,6 @@ public class SpecificLightFinder {
 
     public static void main(String[] args) {
         SpecificLightFinder middleIdFinder = new SpecificLightFinder("daysix/input.txt");
-        System.out.println(middleIdFinder._idOfRequestedLight);
+        System.out.println(Arrays.toString(middleIdFinder._idOfRequestedLight));
     }
 }
