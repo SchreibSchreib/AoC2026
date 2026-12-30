@@ -10,11 +10,24 @@ public class AdjacencyList {
     private final List<String> _inputList;
     private final Map<Integer, Set<Integer>> _adjacencyList;
     private final Set<Integer> _specificLightId;
+    private final Set<Integer> _cornerLights;
 
     public AdjacencyList(List<String> inputList) {
         _inputList = inputList;
         _adjacencyList = createAdjacencyList();
         _specificLightId = Set.of(1, 2, 3);
+        _cornerLights = findCornerLights();
+    }
+
+    private Set<Integer> findCornerLights() {
+        Set<Integer> cornerLights = new HashSet<>();
+
+        for (Map.Entry<Integer, Set<Integer>> entry : _adjacencyList.entrySet()) {
+            if (entry.getValue().size() == 2) {
+                cornerLights.add(entry.getKey());
+            }
+        }
+        return cornerLights;
     }
 
     private Map<Integer, Set<Integer>> createAdjacencyList() {
@@ -45,6 +58,10 @@ public class AdjacencyList {
 
     public Map<Integer, Set<Integer>> getAdjacencyList() {
         return _adjacencyList;
+    }
+
+    public Set<Integer> getCornerLights() {
+        return _cornerLights;
     }
 
     public Set<Integer> getSpecificLights() {

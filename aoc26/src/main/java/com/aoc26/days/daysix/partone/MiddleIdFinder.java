@@ -19,10 +19,9 @@ public class MiddleIdFinder {
     }
 
     private int findMiddleLightId() {
-        int targetDistance = (int) Math.sqrt(_adjacencyList.getAdjacencyList().size() - 1);
+        int targetDistance = (int) Math.sqrt(_adjacencyList.getAdjacencyList().size()) - 1;
         Set<Integer> cornerLights = _adjacencyList.getCornerLights();
         int firstCorner = cornerLights.iterator().next();
-        cornerLights.remove(firstCorner);
 
         Set<Integer> firstBroadsearch = getLightsForTargetDistance(firstCorner, targetDistance);
         int secondCorner = getNeighbourCorner(firstBroadsearch, cornerLights);
